@@ -26,7 +26,7 @@ try:
    if page=="drone":js("document.querySelector('select').selectedIndex=1;document.querySelector('select').dispatchEvent(new Event('change'))")
    else:js("location.hash="+repr(page))
    time.sleep(.3)
-   if page=="inicio":print(js("[location.href, document.title, document.body?.innerText.slice(0,600),typeof courses,typeof THREE]"));assert js("document.querySelectorAll('.card').length")==7
+   if page=="inicio":print(js("[location.href, document.title, document.body?.innerText.slice(0,600),typeof courses,typeof THREE]"));assert js("document.querySelectorAll('.territories a').length")==6
    if page=="curso/0/0":
     for k,msg in [(0,"Revisa"),(1,"Correcto")]:
      js("document.querySelectorAll('[data-answer]')["+str(k)+"].click()");assert msg in js("document.querySelector('.feedback').textContent")
