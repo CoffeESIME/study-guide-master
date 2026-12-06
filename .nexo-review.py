@@ -39,8 +39,9 @@ try:
     for action,dx in [('mousePressed',0),('mouseMoved',40),('mouseReleased',40)]:call('Input.dispatchMouseEvent',type=action,x=x+dx,y=y,button='left')
     time.sleep(.2);assert ImageChops.difference(before,shot()).getbbox()
    print(w,page,"overflow",js("document.documentElement.scrollWidth-innerWidth"),flush=True)
-   im=shot();im.thumbnail((360,350));sheet.paste(im,(col*360,row*350))
+   assert js("document.documentElement.scrollWidth<=document.documentElement.clientWidth");im=shot();im.thumbnail((360,350));sheet.paste(im,(col*360,row*350))
  sheet.save(".nexo-review.jpg")
 finally:p.terminate()
+
 
 
